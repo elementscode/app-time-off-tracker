@@ -1,18 +1,17 @@
 {
-  "base": "http://localhost:4112",
-  "out": "/Users/cmather/elements/projects/demos/_shots/time-off-tracker",
-  "debugPort": 9412,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
     },
     {
       "type": "input[name=email]",
-      "text": "maya@awaywell.test"
+      "text": "maya@example.com"
     },
     {
       "type": "input[name=password]",
-      "text": "awaywell"
+      "text": "demo"
     },
     {
       "click": "button[type=submit]"
@@ -56,11 +55,11 @@
     },
     {
       "type": "input[name=email]",
-      "text": "priya@awaywell.test"
+      "text": "priya@example.com"
     },
     {
       "type": "input[name=password]",
-      "text": "awaywell"
+      "text": "demo"
     },
     {
       "click": "button[type=submit]"

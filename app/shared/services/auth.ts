@@ -19,7 +19,7 @@ export interface DemoLogin {
   team: string;
 }
 
-export const DEMO_PASSWORD = "awaywell";
+export const DEMO_PASSWORD = "demo";
 
 export function findPerson(id: string): Person | undefined {
   return db.query<Person>`
@@ -83,7 +83,7 @@ export function demoLogins(): DemoLogin[] {
     select u.id, u.email, u.name, u.role, coalesce(m.name, u.name) as team
       from users u
       left join users m on m.id = u.managerId
-     where u.email like '%@awaywell.test'
+     where u.email like '%@example.com'
      order by coalesce(m.name, u.name), u.role desc, u.name
   `.all();
 }
