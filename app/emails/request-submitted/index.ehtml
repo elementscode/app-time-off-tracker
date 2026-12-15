@@ -27,7 +27,7 @@ import { formatRange, formatDays } from "#app/shared/format";
       <p><a href="/approvals">Review the request</a></p>
 
       <div class="email-footer">
-        <p>awaywell · time off for the team</p>
+        <p>Time Off Tracker · time off for the team</p>
       </div>
     </div>
   </body>

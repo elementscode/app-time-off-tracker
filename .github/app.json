@@ -1,0 +1,86 @@
+{
+  "app": "awaywell",
+  "slug": "time-off-tracker",
+  "name": "Time Off Tracker",
+  "kind": "time off tracker",
+  "lede": "An open source time off tracker for a company with managers and employees, with time off requests, balances for each type of leave, manager approvals and a team calendar. You customize the time off tracker with your AI agent as your company's needs change.",
+  "features": [
+    {
+      "title": "Time off requests",
+      "text": "An employee picks vacation, sick or personal leave, a first day and a last day, and adds a note. The request goes to the employee's manager."
+    },
+    {
+      "title": "Balances",
+      "text": "Each employee sees the days left in vacation, sick and personal leave, with the days used and the days still pending."
+    },
+    {
+      "title": "Approvals",
+      "text": "A manager approves or denies each pending request. A comment is required to deny, and the manager sees who else on the team is out on the same days."
+    },
+    {
+      "title": "Team calendar",
+      "text": "A manager sees a month calendar of the team's time off, with a color for each type of leave and stripes on pending requests. The calendar changes on screen when a request is sent or decided."
+    },
+    {
+      "title": "Email notifications",
+      "text": "The manager gets an email when a request comes in. The employee gets an email when the manager decides."
+    },
+    {
+      "title": "Calendar feeds",
+      "text": "Each person has a private link that adds their time off to a calendar app. A manager's link shows the team's approved time off."
+    }
+  ],
+  "shots": [
+    {
+      "key": "approvals",
+      "label": "Approvals",
+      "text": "A manager's pending requests, each with a comment box and Approve and Deny buttons, and the list of who is out next."
+    },
+    {
+      "key": "calendar",
+      "label": "Team calendar",
+      "text": "One month of the team's time off, with a color for each type of leave and stripes on pending requests."
+    },
+    {
+      "key": "decisions",
+      "label": "Overlaps",
+      "text": "Each pending request lists the teammates who are out on the same days. The requests decided recently are in the right column."
+    },
+    {
+      "key": "my-time-off",
+      "label": "My time off",
+      "text": "An employee's days left in each type of leave, the form to request time off and the list of upcoming requests."
+    }
+  ],
+  "requests": [
+    "Add a public holidays table for our country, and do not count those days against an employee's balance.",
+    "Let employees carry up to five unused vacation days into the next year.",
+    "Send the manager a reminder email when a request has been pending for three days."
+  ],
+  "parts": [
+    {
+      "title": "Sign-in and sessions",
+      "text": "Employee and manager accounts, and the check that keeps an employee out of the approvals page and the team calendar."
+    },
+    {
+      "title": "Channels",
+      "text": "A channel tells each open approvals page, team calendar and my time off page when a request is sent, decided or cancelled."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends the email for each new request and each decision."
+    },
+    {
+      "title": "Email",
+      "text": "The request email to the manager and the decision email to the employee."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to send, cancel and decide requests and to read balances."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample data, and the build applies each file."
+    }
+  ]
+}

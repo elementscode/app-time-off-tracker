@@ -45,7 +45,7 @@ export default function feed(req: Request, res: Response) {
   `.all();
 
   res.setHeader("Content-Type", "text/calendar; charset=utf-8");
-  res.setHeader("Content-Disposition", `inline; filename="awaywell.ics"`);
+  res.setHeader("Content-Disposition", `inline; filename="time-off-tracker.ics"`);
   res.setHeader("Cache-Control", "private, max-age=300");
   res.end(buildCalendar(owner, events));
 }
@@ -54,20 +54,20 @@ export function buildCalendar(owner: FeedOwner, events: FeedEvent[]): string {
   let lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//awaywell//time off//EN",
+    "PRODID:-//Time Off Tracker//time off//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    `X-WR-CALNAME:${escapeText(owner.role === "manager" ? `${owner.name}'s team · awaywell` : "My time off · awaywell")}`,
+    `X-WR-CALNAME:${escapeText(owner.role === "manager" ? `${owner.name}'s team · Time Off Tracker` : "My time off · Time Off Tracker")}`,
     "X-PUBLISHED-TTL:PT1H",
   ];
 
   for (let e of events) {
     let label = LABELS[e.type];
-    let summary = owner.role === "manager" ? `${e.userName} · ${label}` : `${label} (awaywell)`;
+    let summary = owner.role === "manager" ? `${e.userName} · ${label}` : `${label} (Time Off Tracker)`;
 
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${e.id}@awaywell`,
+      `UID:${e.id}@time-off-tracker`,
       `DTSTAMP:${stamp(e.decidedAt ?? e.updatedAt)}`,
       `DTSTART;VALUE=DATE:${compactDay(e.startDate)}`,
       // DTEND on an all-day event is exclusive, so it is the day after

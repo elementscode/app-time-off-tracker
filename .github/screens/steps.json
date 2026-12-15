@@ -1,0 +1,81 @@
+{
+  "base": "http://localhost:4112",
+  "out": "/Users/cmather/elements/projects/demos/_shots/time-off-tracker",
+  "debugPort": 9412,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@awaywell.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "awaywell"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/approvals"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "approvals"
+    },
+    {
+      "goto": "/calendar"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "calendar"
+    },
+    {
+      "goto": "/approvals"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "decisions",
+      "scrollY": 560
+    },
+    {
+      "eval": "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Sign out')).click()"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "input[name=email]",
+      "text": "priya@awaywell.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "awaywell"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "shot": "my-time-off"
+    }
+  ]
+}
